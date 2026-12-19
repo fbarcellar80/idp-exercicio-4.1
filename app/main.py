@@ -47,3 +47,11 @@ def listar():
 @app.get("/tarefas/{id}")
 def ler(id: int):
     return _buscar(id)
+
+
+@app.put("/tarefas/{id}")
+def atualizar(id: int, dados: TarefaUpdate):
+    tarefa = _buscar(id)
+    tarefa["titulo"] = dados.titulo
+    tarefa["concluida"] = dados.concluida
+    return tarefa
